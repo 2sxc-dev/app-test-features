@@ -1,0 +1,56 @@
+@inherits Custom.Hybrid.RazorTyped
+@using AppCode
+
+<h1>Linux Path Checks</h1>
+<p>
+  This should check if the Html.Partial() warnings works for the paths.
+</p>
+
+@{
+  var showTestData = new ShowTestData();
+  var options = new Dictionary<string, bool>
+  {
+    { "__Subfile.cshtml", true },
+    { "__SubFile.cshtml", false },
+  };
+
+  var fileParam = MyPage.Parameters.String("file");
+  var expected = options.TryGetValue(fileParam, out var found) ? found as bool? : null;
+}
+
+<h2>List of Tests</h2>
+
+<ul>
+  @foreach (var option in options)
+  {
+    <li>
+      <a href="@Link.To(parameters: MyPage.Parameters.Set("file", option.Key))">@option.Key</a>
+      @showTestData.BoolMoji(option.Value)
+      @* @if (option.Value)
+      {
+        <span class="text-success">✔</span>
+      }
+      else
+      {
+        <span class="text-danger">✖</span>
+      } *@
+    </li>
+  }
+</ul>
+
+<hr />
+
+<h2>
+  Partial Test showing
+  <code>@MyPage.Parameters.String("file")</code>
+  @if (expected.HasValue)
+  {
+    <span class="text-@((expected.Value) ? "success" : "danger")">
+      @showTestData.BoolMoji(expected.Value)
+    </span>
+  }
+</h2>
+
+@Html.Partial(MyPage.Parameters.String("file") ?? "__Subfile.cshtml")
+
+<hr />
