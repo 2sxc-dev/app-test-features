@@ -14,7 +14,7 @@
     { "__SubFile.cshtml", false },
   };
 
-  var fileParam = MyPage.Parameters.String("file");
+  var fileParam = MyPage.Parameters.String("file", fallback: "");
   var expected = options.TryGetValue(fileParam, out var found) ? found as bool? : null;
 }
 

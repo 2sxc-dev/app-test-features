@@ -1,10 +1,10 @@
-using ToSic.Sxc.Demo;
+
 using ToSic.Razor.Blade;
 
 public class HomeHelpers : Custom.Hybrid.CodeTyped
 {
   const string Home = "_Home.cshtml";
-  const string OldDefault = "_default.cshtml";
+  const string OldDefault = "_Default.cshtml";
   const string NewDefault = "Default.cshtml";
   public void GetAllPaths(out string root, out string cshtml, out string fullPath, out string testPath) {
     testPath = MyPage.Parameters["TestPath"];
