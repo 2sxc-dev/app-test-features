@@ -30,8 +30,8 @@
 <ol>
   @foreach (var item in data)
   {
-    var draft = item.Dyn.GetDraft();
-    var published = item.Dyn.GetPublished();
+    var draft = item.Publishing.GetUnpublished();
+    var published = item.Publishing.GetPublished();
 
     var draftId = draft == null ? (int?)null : item.Entity.RepositoryId;
     <li>
@@ -41,10 +41,10 @@
       }
       @(item.Bool("IsPublished") ? "👁️" : "🕶️")
       @if (draft != null) {
-        <span class="">has draft - @draft.EntityId</span>
+        <span class="">has draft - @draft.Id</span>
       }
       @if (published != null) {
-        <span class="">has published - @published.EntityId/@published.Entity.RepositoryId</span>
+        <span class="">has published - @published.Id/@published.Entity.RepositoryId</span>
       }
       "@item.Title"
       <a href='@Link.To(parameters: pars.Set("action", "update").Set("id", item.Id))' class="btn btn-primary">update</a>
