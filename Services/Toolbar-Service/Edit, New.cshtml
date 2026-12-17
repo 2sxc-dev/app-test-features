@@ -6,10 +6,10 @@
 </p>
 @{
 
-  var itemToCopy = AsItem(App.Data["Dummy"].First());
+  var itemToCopy = AsItem(App.Data.GetStream("Dummy").First());
 
-  // var typedItem = AsTyped(App.Data["Dummy"].First());
-  var cmsItem = AsItem(App.Data["Dummy"].First());
+  // var typedItem = AsTyped(App.Data.GetStream("Dummy").First());
+  var cmsItem = AsItem(App.Data.GetStream("Dummy").First());
 
   var pub1 = Kit.Toolbar.Empty().Publish(itemToCopy);
   var pub1f = Kit.Toolbar.Empty().Publish(itemToCopy, operation: "add");
@@ -18,6 +18,15 @@
   var new1 = Kit.Toolbar.Empty().New("Dummy", prefill: new { Title = "hello" });
   var newPerfillTweak = Kit.Toolbar.Empty().New("Dummy", tweak: b => b.Prefill(new { Title = "hello" }));
 }
+
+<hr />
+<h2>Basic edit</h2>
+<ol>
+  @Html.Partial("./_Helpers/ShowDebugToolbar.cshtml", new {
+    Title = "Try to work with Fields - show",
+    Toolbar = Kit.Toolbar.Edit(cmsItem)
+  }) 
+</ol>
 
 
 <hr>

@@ -1,14 +1,20 @@
 @inherits Custom.Hybrid.RazorTyped
+@using System.Collections
+@using System.Collections.Generic
+@using ToSic.Eav.Data
 @using ToSic.Razor.Blade
 @using ToSic.Sxc.Data
 @using ToSic.Sxc.Services
+@using ToSic.Sys.GetByName
 
-@using ToSic.Eav.Data
-@using System.Collections
-@using System.Collections.Generic
+<h1>Link Service</h1>
 
+<ol>
+  <li>Current Page (no parameters): @Link.To()</li>
+  <li>Current Page (with pageId): @Link.To(pageId: MyPage.Id)</li>
+</ol>
 
-<h1>Link Service using Settings</h1>
+<h2>Link Service using Settings</h2>
 <p>
   ...
 </p>
