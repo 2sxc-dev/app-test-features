@@ -65,6 +65,10 @@
   @tlbTest.LiAndToolbar($"Add Existing - type: '{nameof(TestToolbarIcons)}'",
     Kit.Toolbar.Empty(target.ChildrenMultiType)
       .AddExisting(contentType: nameof(DummyData1)) // this is needed for the toolbar to pick up the icon from the content type
+      // This one would come from the single configuration
+      .Edit(target: nameof(TestToolbarIcons)) // this is needed for the toolbar to pick up the icon from the content type
+      // These two come from a combined configuration for both buttons
+      .New(contentType: nameof(TestToolbarIcons)) // this is needed for the toolbar to pick up the icon from the content type
       .AddExisting(contentType: nameof(TestToolbarIcons)) // this is needed for the toolbar to pick up the icon from the content type
   )
 </ol>
